@@ -6,7 +6,7 @@
 #include <WiFiClient.h>
 #include <BlynkSimpleEsp32.h>
 
-// ===== PIN ESP32 (GANTI DOANG) =====
+
 #define PIR_PIN    4
 #define LED_PIN    2
 #define RELAY_PIN  5
@@ -29,7 +29,7 @@ BLYNK_WRITE(V7)
   if (param.asInt())
   {
     manualMode = true;              // aktifkan mode paksa
-    digitalWrite(RELAY_PIN, LOW);   // MATI PAKSA (SAMA PERSIS)
+    digitalWrite(RELAY_PIN, LOW);   // MATI PAKSA 
     emailSent = false;
   }
   else
@@ -47,7 +47,7 @@ void setup()
   pinMode(LED_PIN, OUTPUT);
   pinMode(RELAY_PIN, OUTPUT);
 
-  digitalWrite(RELAY_PIN, LOW);     // SAMA PERSIS
+  digitalWrite(RELAY_PIN, LOW);     
   digitalWrite(LED_PIN, LOW);
 
   Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
@@ -78,7 +78,7 @@ void loop()
         emailSent = false;
       }
 
-      digitalWrite(RELAY_PIN, HIGH); // SAMA PERSIS
+      digitalWrite(RELAY_PIN, HIGH); 
       lastMotion = millis();
     }
 
